@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Poemas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Poemas da Comunidade</h1>
+
+        <p>“A poesia é quando uma emoção encontra seu pensamento.”</p>
+        <p>“E o pensamento encontra palavras.”</p>
+        <p>— Robert Frost</p>
+
+        <button id="sair">Sair</button>
+    </div>
+
+    <script type="module">
+        import { getAuth, signOut, onAuthStateChanged }
+            from "https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js";
+
+        const auth = getAuth();
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = "index.html";
+            }
+        });
+
+        document.getElementById("sair").onclick = () => {
+            signOut(auth).then(() => {
+                window.location.href = "index.html";
+            });
+        };
+    </script>
+
+</body>
+</html>
